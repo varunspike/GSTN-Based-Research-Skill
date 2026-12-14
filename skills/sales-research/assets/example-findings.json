@@ -1,0 +1,229 @@
+{
+  "company": "Example Industries Pvt Ltd (fictional sample)",
+  "prepared_for": "R. Sharma, Example Seller Pvt Ltd",
+  "mode": "prospect",
+  "cin": "U00000KA2015PTC000000",
+  "gstin": "29ABCDE1234F1ZW",
+  "location": "Bengaluru, Karnataka",
+  "segment": "UHP gas systems EPC",
+  "depth": "Quick",
+  "summary": "Example Industries builds gas systems for chip and solar plants. It is a good fit. Its money position is medium. Start with small orders and short credit.",
+  "scorecard": [
+    {
+      "area": "Fit",
+      "score": 4,
+      "evidence": "Builds gas delivery systems; buys UHP fittings",
+      "source": "Company website",
+      "provisional": true
+    },
+    {
+      "area": "Financial health",
+      "score": 3,
+      "evidence": "Revenue range ₹50–100 Cr, filings current",
+      "source": "Aggregator (secondary)"
+    },
+    {
+      "area": "Payment risk",
+      "score": 3,
+      "evidence": "Two open charges, no litigation found",
+      "source": "Aggregator (secondary)"
+    },
+    {
+      "area": "Access to decision-makers",
+      "score": 4,
+      "evidence": "MD and BD head named",
+      "source": "News, Jul 2026"
+    },
+    {
+      "area": "Potential",
+      "score": 4,
+      "evidence": "New plant announced",
+      "source": "Press release"
+    }
+  ],
+  "red_flags": [],
+  "unverified": [
+    "GST filing regularity",
+    "Charge holders"
+  ],
+  "terms": "Standard 30-day credit on small first orders; advance or LC for large project orders.",
+  "sentiment": {
+    "window": "3 months",
+    "sources": [
+      {
+        "name": "News",
+        "weight": 30,
+        "bias": 0,
+        "confidence": 1,
+        "score": 7,
+        "summary": "Plant expansion and senior hire covered positively",
+        "links": [
+          {
+            "title": "Example article",
+            "url": "https://example.com/a",
+            "date": "2026-11-02"
+          }
+        ]
+      },
+      {
+        "name": "LinkedIn",
+        "weight": 15,
+        "bias": -1,
+        "confidence": 1,
+        "score": 8,
+        "summary": "Active page, hiring engineers"
+      },
+      {
+        "name": "Glassdoor",
+        "weight": 15,
+        "bias": 0.5,
+        "confidence": 0.6,
+        "score": 5,
+        "summary": "12 reviews, 3.4/5; complaints on workload"
+      },
+      {
+        "name": "Reddit",
+        "weight": 10,
+        "bias": 0,
+        "confidence": 0,
+        "score": null,
+        "summary": "Nothing found"
+      },
+      {
+        "name": "X",
+        "weight": 10,
+        "bias": -1,
+        "confidence": 0.6,
+        "score": 6,
+        "summary": "Few posts, event photos"
+      },
+      {
+        "name": "Facebook",
+        "weight": 10,
+        "bias": -1,
+        "confidence": 0,
+        "score": null,
+        "summary": "Page inactive since 2024"
+      },
+      {
+        "name": "Instagram",
+        "weight": 10,
+        "bias": -1,
+        "confidence": 0.6,
+        "score": 6,
+        "summary": "Occasional posts"
+      }
+    ]
+  },
+  "brief": {
+    "learned": [
+      "They build gas systems for chip and solar plants.",
+      "They opened a new plant in November 2026.",
+      "They hired a new head of sales in September 2026."
+    ],
+    "hypotheses": [
+      "They need a local supplier with short lead times.",
+      "They need parts that meet SEMI specs for chip projects."
+    ],
+    "questions": [
+      "Which projects are live now, and who is the end customer?",
+      "Who approves new vendors and specs?",
+      "What do you buy now, and from whom?"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Company website",
+      "url": "https://example.com",
+      "date": "2026-12-14",
+      "status": "Read"
+    }
+  ],
+  "snapshot": {
+    "What they do": "Design and build of UHP gas systems (sample)",
+    "Founded": "2015",
+    "Size": "About 120 people (LinkedIn); revenue ₹50–100 Cr (aggregator)",
+    "Group / related companies": "Example Tools Pvt Ltd (sister company)",
+    "Locations": "Bengaluru HQ; plant in Hosur",
+    "Customers they name": "Two solar cell makers, one chip assembly plant"
+  },
+  "contacts": [
+    {
+      "name": "A. Person",
+      "role": "Signer (Managing Director)",
+      "reach": "LinkedIn; office phone on website",
+      "note": "Speaks at industry events"
+    },
+    {
+      "name": "B. Person",
+      "role": "Buyer (Purchase Manager)",
+      "reach": "purchase@ email on website",
+      "note": "Ask for the vendor form"
+    },
+    {
+      "name": "C. Person",
+      "role": "Influencer (Head of Engineering)",
+      "reach": "LinkedIn",
+      "note": "Sets the specs"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-11-02",
+      "event": "Opened a new plant in Hosur",
+      "url": "https://example.com/a"
+    },
+    {
+      "date": "2026-09-15",
+      "event": "Hired a new head of business development"
+    }
+  ],
+  "to_verify": [
+    "MCA master data: status and last filing dates",
+    "Index of charges: lenders and amounts",
+    "GST: active, returns filed each month",
+    "eCourts and NCLT: company and directors"
+  ],
+  "pitch": "They are growing fast and need local, quick supply of UHP parts. Lead with stock in India and short lead times.",
+  "next_steps": [
+    "Send an intro email to the Purchase Manager with our line card",
+    "Ask for their vendor form and current project list",
+    "Book a 30-minute call with the Head of Engineering"
+  ],
+  "competitors": [
+    "Imports UHP fittings from Korea (customs data, secondary)",
+    "Uses a local distributor for valves (not confirmed)"
+  ],
+  "appendix": {
+    "website": {
+      "title": "example.com",
+      "url": "https://example.com"
+    },
+    "people": [
+      {
+        "name": "A. Person",
+        "role": "Managing Director",
+        "linkedin": "https://www.linkedin.com/in/example-a"
+      },
+      {
+        "name": "C. Person",
+        "role": "Head of Engineering",
+        "linkedin": "https://www.linkedin.com/in/example-c"
+      }
+    ],
+    "news": [
+      {
+        "date": "2026-11-02",
+        "title": "Example Industries opens new plant in Hosur",
+        "url": "https://example.com/a",
+        "source": "Example News"
+      },
+      {
+        "date": "2026-09-15",
+        "title": "Example Industries hires new head of business development",
+        "url": "https://example.com/b",
+        "source": "Example Wire"
+      }
+    ]
+  }
+}

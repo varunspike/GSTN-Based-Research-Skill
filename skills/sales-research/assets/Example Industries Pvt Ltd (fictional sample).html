@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Example Industries Pvt Ltd (fictional sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#221a4d;--ink2:#5b5480;--line:#e4e0f3;--tint:#f6f4ff;--blue:#3b5bdb;--violet:#7048e8;
+--low:#e8484d;--mid:#f08c00;--good:#0ca678;--high:#2f9e44;--none:#d6d2e6}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:10.5pt/1.5 "Atkinson Hyperlegible",Inter,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:var(--blue);text-decoration:none}
+h1,h2,.num{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif}
+.pg{width:100%;border-collapse:collapse}.pg>thead td{height:12mm;padding:0}.pg>tfoot td{height:16mm;padding:0;vertical-align:bottom}
+.pfoot{display:flex;justify-content:space-between;gap:4mm;white-space:nowrap;margin:0 14mm 6mm;padding-top:2.5mm;border-top:1.5px solid var(--line);font-size:8pt;color:var(--ink2)}
+.pfoot a{font-weight:700}.pg>tbody>tr>td{padding:0}
+.hero{margin-top:-12mm}
+.body{padding:0 14mm}
+/* hero: the band colour is the verdict */
+.hero{color:#fff;padding:13mm 14mm 9mm;position:relative;overflow:hidden;margin-bottom:8mm}
+.hero.v-go{background:#12805c}.hero.v-care{background:#c25a00}.hero.v-low{background:#c92a2a}.hero.v-check{background:#a61e78}
+.hero::after{content:"";position:absolute;right:-30mm;top:-34mm;width:110mm;height:110mm;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero::before{content:"";position:absolute;right:28mm;bottom:-46mm;width:70mm;height:70mm;border-radius:50%;background:rgba(255,255,255,.07)}
+.logo{position:absolute;top:10mm;right:14mm;z-index:2;background:#fff;border-radius:4mm;padding:2.5mm 3.5mm;box-shadow:0 2mm 6mm rgba(0,0,0,.18)}
+.logo img{display:block;max-height:17mm;max-width:42mm}
+.for{font-size:9.5pt;opacity:.85;position:relative}
+.mode{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:99px;background:rgba(255,255,255,.2);font-weight:700}
+h1{font-size:31pt;line-height:1.02;letter-spacing:-.025em;margin:5mm 0 3mm;font-weight:800;max-width:128mm;position:relative}
+.ids{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9pt;position:relative;margin-bottom:7mm}
+.ids span{opacity:.75}.ids b{font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:4mm;position:relative}
+.tile{background:#fff;color:var(--ink);border-radius:5mm;padding:4mm 5mm}
+.tile .k{font-size:9pt;color:var(--ink2);font-weight:700}
+.num{font-size:34pt;font-weight:800;line-height:1;letter-spacing:-.03em;margin:2mm 0 3mm}
+.num small{font-size:12pt;color:var(--ink2);font-weight:600;margin-left:1mm}
+.mm{display:flex;justify-content:space-between;font-size:8pt;color:var(--ink2);margin-top:1.5mm}
+.tile .band{font-weight:700;margin-top:1.5mm;font-size:9.5pt}
+.verdict .big{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:17pt;font-weight:800;line-height:1.1;margin:2mm 0 2mm}
+.verdict p{margin:0;font-size:9pt;color:var(--ink2)}
+.v-go .verdict .big{color:#12805c}.v-care .verdict .big{color:#c25a00}.v-low .verdict .big{color:#c92a2a}.v-check .verdict .big{color:#a61e78}
+/* bars: colour = level */
+.bar{display:inline-flex;gap:2px;vertical-align:middle}
+.bar i{display:block;width:3.4mm;height:3mm;border-radius:1px;background:var(--none)}
+.lv-low i.on{background:var(--low)}.lv-mid i.on{background:var(--mid)}.lv-good i.on{background:var(--good)}.lv-high i.on{background:var(--high)}
+.bar.wide{display:flex}.bar.wide i{flex:1;height:4.5mm;border-radius:1.5px}
+.lead{font-size:12pt;line-height:1.5;margin:0 0 6mm;max-width:165mm}
+h2{font-size:14pt;font-weight:800;letter-spacing:-.01em;margin:7mm 0 3mm;display:flex;align-items:center;gap:2.5mm}
+h2 .dot{width:3.2mm;height:3.2mm;border-radius:50%;background:var(--c,var(--violet))}
+table.t{width:100%;border-collapse:collapse;font-size:9.5pt}
+.t th{text-align:left;color:var(--ink2);font-weight:700;font-size:8.5pt;padding:1.5mm 2mm;border-bottom:2px solid var(--line)}
+.t td{padding:2.2mm 2mm;border-bottom:1px solid var(--line);vertical-align:top}
+.t td.n{white-space:nowrap}.muted{color:var(--ink2);font-size:8.5pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.stack .kv{grid-template-columns:40mm 1fr}
+.kv{display:grid;grid-template-columns:34mm 1fr;gap:1.6mm 4mm;background:var(--tint);border-radius:4mm;padding:4mm 5mm;font-size:9.5pt}
+.kv b{color:var(--ink2);font-weight:700}
+.area{display:flex;align-items:center;gap:2mm;font-weight:700}
+.area::before{content:"";width:1.4mm;height:5mm;border-radius:1mm;background:var(--ac)}
+.a1{--ac:#3b5bdb}.a2{--ac:#0ca678}.a3{--ac:#f08c00}.a4{--ac:#ae3ec9}.a5{--ac:#e64980}
+.tl{list-style:none;margin:0;padding:0 0 0 5mm;border-left:2px solid #d0bfff}
+.tl li{position:relative;margin:0 0 3mm}
+.tl li::before{content:"";position:absolute;left:-6.6mm;top:1.3mm;width:2.8mm;height:2.8mm;border-radius:50%;background:var(--violet);border:2px solid #fff}
+.tl .d{font-weight:700;color:var(--violet);font-size:9pt;margin-right:2mm}
+.panel{border-radius:4mm;padding:3.5mm 5mm;font-size:9.5pt}
+.panel h3,.ax h3{display:inline-block;margin:0 0 2.5mm;padding:.7mm 3.2mm;border-radius:99px;background:var(--pc);color:#fff;font-size:8.8pt;font-weight:700}
+.panel ul,.panel ol{margin:0;padding-left:5mm}
+.panel,.ax{background:var(--pbg);border:1px solid var(--pbd)}
+.p-red{--pc:#e03131;--pbg:#fff5f5;--pbd:#ffc9c9}
+.p-amber{--pc:#e67700;--pbg:#fff9db;--pbd:#ffe08a}
+.p-blue{--pc:#3b5bdb;--pbg:#edf2ff;--pbd:#c5d1fb}
+.p-green{--pc:#099268;--pbg:#ebfbee;--pbd:#b2f2bb}
+.chk{list-style:none;padding-left:0!important}.chk li::before{content:"☐ ";color:var(--mid);font-weight:700}
+.angle{font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:13pt;font-weight:700;line-height:1.3;color:#087f5b;margin:0 0 2.5mm}
+.steps{counter-reset:s;list-style:none;padding:0!important;margin:0}
+.steps li{counter-increment:s;display:flex;gap:3mm;margin-bottom:2mm}
+.steps li::before{content:counter(s);flex:none;width:6mm;height:6mm;border-radius:50%;background:var(--good);color:#fff;font-weight:700;font-size:9pt;display:flex;align-items:center;justify-content:center}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+
+.three .q{--pc:#7048e8;--pbg:#f3f0ff;--pbd:#d0bfff}
+.three .k1{--pc:#3b5bdb;--pbg:#edf2ff;--pbd:#c5d1fb}.three .k2{--pc:#d6336c;--pbg:#fff0f6;--pbd:#fcc2d7}
+.src{columns:2;column-gap:8mm;font-size:8.5pt;color:var(--ink2);padding-left:4mm}
+.src li{break-inside:avoid;margin-bottom:1mm;word-break:break-word}
+.pfoot .blank{display:inline-block;width:60mm;border-bottom:1px solid var(--ink2);height:3.5mm;vertical-align:bottom}
+.legend{font-size:8.5pt;color:var(--ink2);margin-top:2mm;display:flex;gap:4mm;flex-wrap:wrap}
+.legend i{display:inline-block;width:3mm;height:3mm;border-radius:1px;margin-right:1mm;vertical-align:-.3mm}
+tr,.panel,.tile,.kv>*,.tl li,.appx{break-inside:avoid}
+h2{break-after:avoid}
+section.keep{break-inside:avoid}
+section.last{break-inside:auto}
+.appx{break-inside:avoid;margin-top:2mm}
+.axg{display:grid;grid-template-columns:1fr 1.4fr;gap:4mm;margin-bottom:4mm}
+.ax{--pc:#3b5bdb;--pbg:#edf2ff;--pbd:#c5d1fb;border-radius:4mm;padding:3.5mm 5mm;font-size:9.5pt}
+.ax ul{margin:0;padding-left:4.5mm}.ax li{margin-bottom:1.5mm}
+.big-link{display:block;font-family:"Bricolage Grotesque",Inter,sans-serif;font-size:13pt;font-weight:800;word-break:break-all}
+.news{list-style:none;padding-left:0!important}.news .d{display:inline-block;min-width:22mm;font-weight:700;color:var(--violet)}.foot{break-inside:avoid}
+</style></head><body><table class="pg"><thead><tr><td></td></tr></thead><tfoot><tr><td><div class="pfoot"><span>Written in ASD-STE100 Simplified Technical English.</span><span>Prepared with the open-source project: <a href="https://github.com/varunspike/GSTN-Based-Research-Skill">github.com/varunspike/GSTN-Based-Research-Skill</a></span></div></td></tr></tfoot><tbody><tr><td>
+<header class="hero v-care">
+  
+  <div class="for">Prospect research report for R. Sharma, Example Seller Pvt Ltd <span class="mode">Prospect</span></div>
+  <h1>Example Industries Pvt Ltd (fictional sample)</h1>
+  <div class="ids"><div><span>CIN</span> <b>U00000KA2015PTC000000</b></div><div><span>GSTIN</span> <b>29ABCDE1234F1ZW</b></div><div><span>Location</span> <b>Bengaluru, Karnataka</b></div><div><span>Segment</span> <b>UHP gas systems EPC</b></div><div><span>Depth</span> <b>Quick</b></div><div><span>Date</span> <b>2026-12-14</b></div></div>
+  <div class="tiles">
+    <div class="tile"><div class="k">Qualification score (provisional)</div><div class="num">72<small>/ 100</small></div><span class="bar wide lv-good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><div class="mm"><span>min 0</span><span>max 100</span></div><div class="band">Pursue with safeguards</div></div>
+    <div class="tile"><div class="k">Sentiment score</div><div class="num">64<small>/ 100</small></div><span class="bar wide lv-good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><div class="mm"><span>min 0</span><span>max 100</span></div><div class="band">Positive, news from the last 3 months</div></div>
+    <div class="tile verdict"><div class="k">Decision</div><div class="big">Pursue with safeguards</div><p>Standard 30-day credit on small first orders; advance or LC for large project orders.</p></div>
+  </div>
+</header>
+<div class="body">
+<p class="lead">Example Industries builds gas systems for chip and solar plants. It is a good fit. Its money position is medium. Start with small orders and short credit.</p>
+<div class="stack">
+  <section><h2 style="--c:#3b5bdb"><span class="dot"></span>Company snapshot</h2><div class="kv"><b>What they do</b><span>Design and build of UHP gas systems (sample)</span><b>Founded</b><span>2015</span><b>Size</b><span>About 120 people (LinkedIn); revenue ₹50–100 Cr (aggregator)</span><b>Group / related companies</b><span>Example Tools Pvt Ltd (sister company)</span><b>Locations</b><span>Bengaluru HQ; plant in Hosur</span><b>Customers they name</b><span>Two solar cell makers, one chip assembly plant</span></div></section>
+  <section><h2 style="--c:#7048e8"><span class="dot"></span>Recent events</h2><ul class="tl"><li><span class="d">2026-11-02</span>Opened a new plant in Hosur <a href="https://example.com/a">link</a></li><li><span class="d">2026-09-15</span>Hired a new head of business development</li></ul></section>
+</div>
+<section><h2 style="--c:#e64980"><span class="dot"></span>Key contacts</h2><table class="t"><thead><tr><th>Name</th><th>Role in the deal</th><th>How to reach</th><th>Note</th></tr></thead><tr><td><b>A. Person</b></td><td>Signer (Managing Director)</td><td>LinkedIn; office phone on website</td><td class="muted">Speaks at industry events</td></tr><tr><td><b>B. Person</b></td><td>Buyer (Purchase Manager)</td><td>purchase@ email on website</td><td class="muted">Ask for the vendor form</td></tr><tr><td><b>C. Person</b></td><td>Influencer (Head of Engineering)</td><td>LinkedIn</td><td class="muted">Sets the specs</td></tr></table></section>
+
+<section><h2 style="--c:#3b5bdb"><span class="dot"></span>Scorecard</h2>
+<table class="t"><thead><tr><th>Area</th><th>Weight</th><th>Score</th><th>Evidence</th><th>Source</th></tr></thead>
+<tr><td><span class="area a1">Fit</span></td><td>25</td><td class="n"><span class="bar  lv-high"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> <b>4</b>/5</td><td>Builds gas delivery systems; buys UHP fittings</td><td class="muted">Company website</td></tr><tr><td><span class="area a2">Financial health</span></td><td>20</td><td class="n"><span class="bar  lv-good"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <b>3</b>/5</td><td>Revenue range ₹50–100 Cr, filings current</td><td class="muted">Aggregator (secondary)</td></tr><tr><td><span class="area a3">Payment risk</span></td><td>20</td><td class="n"><span class="bar  lv-good"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <b>3</b>/5</td><td>Two open charges, no litigation found</td><td class="muted">Aggregator (secondary)</td></tr><tr><td><span class="area a4">Access to decision-makers</span></td><td>15</td><td class="n"><span class="bar  lv-high"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> <b>4</b>/5</td><td>MD and BD head named</td><td class="muted">News, Jul 2026</td></tr><tr><td><span class="area a5">Potential</span></td><td>20</td><td class="n"><span class="bar  lv-high"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> <b>4</b>/5</td><td>New plant announced</td><td class="muted">Press release</td></tr></table>
+<div class="legend"><span><i style="background:var(--low)"></i>Weak</span><span><i style="background:var(--mid)"></i>Medium</span><span><i style="background:var(--good)"></i>Good</span><span><i style="background:var(--high)"></i>Strong</span></div></section>
+<section><h2 style="--c:#7048e8"><span class="dot"></span>Public opinion (sentiment)</h2>
+<table class="t"><thead><tr><th>Source</th><th>Score (0–10)</th><th>Finding</th></tr></thead>
+<tr><td><b>News</b></td><td class="n"><span class="bar  lv-good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> <b>7</b></td><td>Plant expansion and senior hire covered positively<div class="muted"><a href="https://example.com/a">Example article</a></div></td></tr><tr><td><b>LinkedIn</b></td><td class="n"><span class="bar  lv-good"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span> <b>7</b></td><td>Active page, hiring engineers</td></tr><tr><td><b>Glassdoor</b></td><td class="n"><span class="bar  lv-mid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span> <b>5.5</b></td><td>12 reviews, 3.4/5; complaints on workload</td></tr><tr><td><b>Reddit</b></td><td class="n"><span class="bar  lv-none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> <b>—</b></td><td>Nothing found</td></tr><tr><td><b>X</b></td><td class="n"><span class="bar  lv-mid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span> <b>5</b></td><td>Few posts, event photos</td></tr><tr><td><b>Facebook</b></td><td class="n"><span class="bar  lv-none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> <b>—</b></td><td>Page inactive since 2024</td></tr><tr><td><b>Instagram</b></td><td class="n"><span class="bar  lv-mid"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span> <b>5</b></td><td>Occasional posts</td></tr></table>
+<p class="muted">Each source has a score from 0 to 10. 0 is very bad, 5 is neutral, 10 is very good. A source with no data is not in the total.</p></section>
+<section class="two keep">
+  <div class="panel p-red"><h3>Red flags</h3><ul class=""><li>None confirmed.</li></ul></div>
+  <div class="panel p-amber"><h3>Not verified yet</h3><ul class=""><li>GST filing regularity</li><li>Charge holders</li></ul></div>
+</section>
+<section><h2 style="--c:#f08c00"><span class="dot"></span>Check before you give credit</h2><div class="panel p-amber"><ul class="chk"><li>MCA master data: status and last filing dates</li><li>Index of charges: lenders and amounts</li><li>GST: active, returns filed each month</li><li>eCourts and NCLT: company and directors</li></ul></div></section>
+<section><h2 style="--c:#0ca678"><span class="dot"></span>Next steps</h2><div class="panel p-green"><p class="angle">They are growing fast and need local, quick supply of UHP parts. Lead with stock in India and short lead times.</p><ol class="steps"><li>Send an intro email to the Purchase Manager with our line card</li><li>Ask for their vendor form and current project list</li><li>Book a 30-minute call with the Head of Engineering</li></ol></div></section>
+<section><h2 style="--c:#ae3ec9"><span class="dot"></span>Current vendors and competitors</h2><div class="panel p-blue"><ul class=""><li>Imports UHP fittings from Korea (customs data, secondary)</li><li>Uses a local distributor for valves (not confirmed)</li></ul></div></section>
+<section><h2 style="--c:#e64980"><span class="dot"></span>Before the meeting</h2>
+<div class="three"><div class="panel k1"><h3>What we know</h3><ol><li>They build gas systems for chip and solar plants.</li><li>They opened a new plant in November 2026.</li><li>They hired a new head of sales in September 2026.</li></ol></div><div class="panel k2"><h3>What they may need</h3><ol><li>They need a local supplier with short lead times.</li><li>They need parts that meet SEMI specs for chip projects.</li></ol></div><div class="panel q"><h3>Questions to ask</h3><ol><li>Which projects are live now, and who is the end customer?</li><li>Who approves new vendors and specs?</li><li>What do you buy now, and from whom?</li></ol></div></div></section>
+<section class="last"><h2 style="--c:#5b5480"><span class="dot"></span>Sources</h2><ul class="src"><li><a href="https://example.com">Company website</a> (2026-12-14), Read</li></ul>
+<div class="appx"><h2 style="--c:#3b5bdb"><span class="dot"></span>Appendix: quick links</h2><div class="axg">
+  <div class="ax"><h3>Company website</h3><a class="big-link" href="https://example.com">example.com</a></div>
+  <div class="ax"><h3>Key people on LinkedIn</h3><ul><li><b>A. Person</b><span class="muted">, Managing Director</span><br><a href="https://www.linkedin.com/in/example-a">LinkedIn profile</a></li><li><b>C. Person</b><span class="muted">, Head of Engineering</span><br><a href="https://www.linkedin.com/in/example-c">LinkedIn profile</a></li></ul></div>
+  </div>
+  <div class="ax"><h3>Latest news</h3><ul class="news"><li><span class="d">2026-11-02</span><a href="https://example.com/a">Example Industries opens new plant in Hosur</a> <span class="muted">Example News</span></li><li><span class="d">2026-09-15</span><a href="https://example.com/b">Example Industries hires new head of business development</a> <span class="muted">Example Wire</span></li></ul></div></div></section>
+</div></td></tr></tbody></table></body></html>

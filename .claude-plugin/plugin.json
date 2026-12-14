@@ -1,0 +1,7 @@
+{
+  "name": "sales-research",
+  "description": "Qualify an Indian B2B prospect, competitor or partner before the first meeting, using public sources and Indian company registries (MCA, GST, eCourts/NCLT). Remembers the seller by their GSTIN, scores the company (qualification and public-opinion sentiment from news, LinkedIn, X, Facebook, Instagram, Reddit, Glassdoor), and produces a colourful PDF and editable Markdown report in ASD-STE100 Simplified English with red flags, contacts, next steps and a pre-meeting brief. Use this skill whenever the user mentions researching, vetting, qualifying, profiling or \"checking out\" a company, customer, competitor, lead, RFQ sender or director, asks about MCA, CIN, GSTIN, charges, DIN, annual returns or credit risk, or says they are about to meet or quote a new customer, even if they never say \"scorecard\".",
+  "version": "2.0.0",
+  "homepage": "https://github.com/varunspike/GSTN-Based-Research-Skill",
+  "repository": "https://github.com/varunspike/GSTN-Based-Research-Skill"
+}

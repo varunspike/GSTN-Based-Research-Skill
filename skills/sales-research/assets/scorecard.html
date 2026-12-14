@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prospect Qualification Scorecard</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>">
+<style>
+:root{--bg:#eef0f2;--bar:#fff;--bart:#1a1a1a;--bd:#d5d9de;--acc:#0f5c5c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181b;--bar:#22272b;--bart:#eee;--bd:#3a4147}}
+:root[data-theme="dark"]{--bg:#15181b;--bar:#22272b;--bart:#eee;--bd:#3a4147}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--bart);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:12px}
+.bar{max-width:794px;margin:0 auto 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bar);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.bar span{flex:1;min-width:160px;font-size:13px;opacity:.8}
+button.b{font:inherit;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer}
+button.b.g{background:transparent;color:var(--acc)}
+:root[data-theme="dark"] button.b.g,@media (prefers-color-scheme:dark){}
+.wrap{overflow-x:auto;max-width:794px;margin:0 auto}
+#sheet{width:794px;background:#fff;color:#1a1a1a;padding:26px 30px;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+h1{font-size:20px;margin:0;color:var(--acc)}
+.sub{font-size:11px;color:#666;margin-bottom:10px}
+.hd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 10px;margin-bottom:12px}
+.lab{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#666}
+.f{min-height:22px;border-bottom:1px solid #bbb;padding:2px 0;outline:none;font-size:13px;word-break:break-word}
+.f:focus{border-bottom-color:var(--acc);background:#f1f8f8}
+[data-ph]:empty::before{content:attr(data-ph);color:#aaa}
+.capturing [data-ph]:empty::before{content:''}
+.row{display:grid;grid-template-columns:1fr 190px;gap:10px;border:1px solid #d5d9de;border-radius:6px;padding:8px 10px;margin-bottom:6px}
+.nm{font-weight:700;font-size:13px}.nm small{font-weight:400;color:#666}
+.ck{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:4px}
+.ck label{display:flex;gap:5px;align-items:flex-start;font-size:11.5px;cursor:pointer;user-select:none}
+.bx{width:12px;height:12px;border:1.5px solid #666;border-radius:2px;flex:none;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px;line-height:1;color:#fff}
+.bx.on{background:var(--acc);border-color:var(--acc)}
+.bx.on::after{content:'✓'}
+.bx.red.on{background:#b3261e;border-color:#b3261e}
+.sc{display:flex;gap:4px;justify-content:flex-end}
+.sc div{width:28px;height:28px;border-radius:50%;border:1.5px solid #999;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;cursor:pointer;color:#555}
+.sc div.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.hint{font-size:10px;color:#777;text-align:right;margin:2px 0 4px}
+.sum{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:10px 0;padding:10px;border-radius:6px;background:#f3f6f6;border:1px solid #cfdcdc}
+.tot{font-size:34px;font-weight:800;color:var(--acc);line-height:1}.tot small{font-size:13px;color:#666;font-weight:600}
+.vd{font-weight:800;font-size:15px}
+.meter{height:8px;background:#dde3e3;border-radius:4px;margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--acc)}
+.rf{border:1px solid #e3b5b1;background:#fdf4f3;border-radius:6px;padding:7px 10px;margin-bottom:8px}
+.rf .lab{color:#b3261e}
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.br .f{min-height:54px;border:1px solid #ccc;border-radius:4px;padding:4px 6px;font-size:12px}
+.ft{font-size:9.5px;color:#888;margin-top:8px;text-align:center}
+@media (max-width:820px){body{padding:8px}}
+@media print{body{background:#fff;padding:0}.bar{display:none}#sheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="bar" data-html2canvas-ignore="true">
+  <span>Fill in the sheet, then export. Click a field to type; tap 1–5 to score.</span>
+  <button class="b g" id="reset">Clear</button>
+  <button class="b" id="pdf">Download PDF</button>
+</div>
+<div class="wrap">
+<div id="sheet">
+  <h1>Prospect Qualification Scorecard</h1>
+  <div class="sub">Score each area 1 (poor) to 5 (strong). For payment risk, 5 = low risk.</div>
+  <div class="hd" id="hd"></div>
+  <div id="rows"></div>
+  <div class="rf"><div class="lab">Red flags (any tick caps the verdict at “Verify first”)</div><div class="ck" id="rf"></div></div>
+  <div class="sum">
+    <div class="tot"><span id="tot">0</span><small> / 100</small><div class="meter"><i id="mt"></i></div></div>
+    <div><div class="vd" id="vd">Incomplete</div><div id="vx" style="font-size:12px;color:#555"></div></div>
+  </div>
+  <div class="lab">Pre-meeting brief</div>
+  <div class="br" id="br"></div>
+  <div class="ft">Sources checked: website, MCA, GST, eCourts/NCLT, LinkedIn, credit reports. Verify before committing credit.</div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const H=[["Company","Company name","c2"],["Website / location","City, plants, branches","c2"],["CIN / GSTIN","","c1"],["Segment / application","","c1"],["Prepared by","","c1"],["Date","","c1"],["Research depth","15-min or deep dive","c1"],["Likely deal size","","c1"]];
+const CR=[
+{n:"Fit",w:25,h:"Application, specs and demand match what we sell",c:["Application / product match","Standards and specs identified","Repeat (not one-off) demand"]},
+{n:"Financial health",w:20,h:"Size, trend and balance-sheet strength",c:["Status active, filings current","Charge register reviewed","Revenue and profit trend checked"]},
+{n:"Payment risk",w:20,h:"5 = low risk of late or non-payment",c:["GST active, returns filed","No litigation / NCLT (company and promoters)","DIN clean, other ventures reviewed","Rating or peer reference"]},
+{n:"Access to decision-makers",w:15,h:"Can we reach who decides and signs?",c:["Decision map (buyer, influencer, signer)","Direct contact identified"]},
+{n:"Potential",w:20,h:"Size and timing of opportunity",c:["Live project, capex or tender","Order size justifies effort and credit","Current vendors known"]}];
+const RF=["DIN disqualified","Active non-compliant","Heavy secured charges","Insolvency / NCLT case","Adverse peer feedback","Could not verify identity"];
+const BR=[["3 things I learned","1. \n2. \n3. "],["2 hypotheses about their needs",""],["3 questions to ask",""]];
+const S={f:{},s:{},k:{},r:{},b:{}};
+const $=id=>document.getElementById(id);
+$("hd").innerHTML=H.map((h,i)=>`<div style="grid-column:span ${h[2]=="c2"?2:1}"><div class="lab">${h[0]}</div><div class="f" contenteditable="true" data-k="h${i}" data-ph="${h[1]}"></div></div>`).join("");
+$("rows").innerHTML=CR.map((c,i)=>`<div class="row"><div><div class="nm">${c.n} <small>(weight ${c.w})</small></div><div class="ck">${c.c.map((t,j)=>`<label data-ck="${i}-${j}"><span class="bx"></span>${t}</label>`).join("")}</div><div class="f" style="margin-top:5px;font-size:12px" contenteditable="true" data-k="n${i}" data-ph="Notes / evidence"></div></div><div><div class="hint">${c.h}</div><div class="sc" data-i="${i}">${[1,2,3,4,5].map(v=>`<div data-v="${v}">${v}</div>`).join("")}</div></div></div>`).join("");
+$("rf").innerHTML=RF.map((t,j)=>`<label data-rf="${j}"><span class="bx red"></span>${t}</label>`).join("");
+$("br").innerHTML=BR.map((b,i)=>`<div><div class="lab">${b[0]}</div><div class="f" contenteditable="true" data-k="b${i}" data-ph="Type here"></div></div>`).join("");
+document.querySelector('[data-k="h5"]').textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+document.addEventListener("paste",e=>{if(e.target.isContentEditable){e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text/plain"))}});
+document.addEventListener("click",e=>{
+ const v=e.target.closest(".sc div"),l=e.target.closest("label");
+ if(v){const i=v.parentNode.dataset.i,n=+v.dataset.v;S.s[i]=S.s[i]===n?0:n;calc()}
+ else if(l){const b=l.querySelector(".bx");b.classList.toggle("on");calc()}
+});
+function calc(){
+ let t=0,done=0;
+ document.querySelectorAll(".sc").forEach(el=>{const i=el.dataset.i,s=S.s[i]||0;
+  el.querySelectorAll("div").forEach(d=>d.classList.toggle("on",+d.dataset.v===s));
+  if(s){done++;t+=s/5*CR[i].w}});
+ t=Math.round(t);$("tot").textContent=t;$("mt").style.width=t+"%";
+ const rf=document.querySelectorAll("[data-rf] .on").length;
+ let v,x;
+ if(done<CR.length){v="Incomplete";x=done+" of "+CR.length+" areas scored."}
+ else if(rf){v="Verify first";x=rf+" red flag"+(rf>1?"s":"")+" ticked. Resolve before meeting or extending credit."}
+ else if(t>=75){v="Pursue";x="Strong prospect. Prioritise and prepare a tailored first meeting."}
+ else if(t>=55){v="Pursue with safeguards";x="Viable. Consider advance or part payment, limited credit, and closer checks."}
+ else{v="Low priority";x="Weak fit or high risk. Keep a light-touch follow-up only."}
+ $("vd").textContent=v;$("vx").textContent=x;
+}
+$("reset").onclick=()=>{if(!confirm("Clear the whole scorecard?"))return;
+ document.querySelectorAll(".f").forEach(f=>f.textContent="");
+ document.querySelectorAll(".bx.on").forEach(b=>b.classList.remove("on"));
+ S.s={};document.querySelector('[data-k="h5"]').textContent=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});calc()};
+$("pdf").onclick=async()=>{
+ const btn=$("pdf");btn.disabled=true;btn.textContent="Preparing…";
+ try{
+  document.body.classList.add("capturing");
+  const cv=await html2canvas($("sheet"),{scale:2,backgroundColor:"#ffffff"});
+  document.body.classList.remove("capturing");
+  const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+  let w=210,h=cv.height*210/cv.width,x=0;
+  if(h>297){h=297;w=cv.width*297/cv.height;x=(210-w)/2}
+  pdf.addImage(cv.toDataURL("image/jpeg",.95),"JPEG",x,0,w,h);
+  const name=(document.querySelector('[data-k="h0"]').textContent.trim()||"prospect").replace(/[^\w\-]+/g,"_");
+  const d=window.claude?await claude.use("downloads"):null;
+  if(d){await d.save({filename:"scorecard_"+name+".pdf",data:pdf.output("blob")})}
+  else{pdf.save("scorecard_"+name+".pdf")}
+ }catch(e){
+  document.body.classList.remove("capturing");
+  if(!(e&&e.code==="declined"))alert("Could not create the PDF. Try again, or use your browser’s Print > Save as PDF.");
+ }
+ btn.disabled=false;btn.textContent="Download PDF";
+};
+calc();
+</script>
+</body>
+</html>
