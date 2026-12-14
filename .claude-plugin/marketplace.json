@@ -1,6 +1,9 @@
 {
   "name": "gstn-based-research",
-  "owner": { "name": "varunspike" },
+  "description": "GSTIN-based company research skills for Indian B2B sales teams.",
+  "owner": {
+    "name": "varunspike"
+  },
   "plugins": [
     {
       "name": "sales-research",
