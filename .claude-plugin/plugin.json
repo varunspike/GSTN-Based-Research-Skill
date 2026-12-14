@@ -8,5 +8,6 @@
     "name": "varunspike",
     "url": "https://github.com/varunspike"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }

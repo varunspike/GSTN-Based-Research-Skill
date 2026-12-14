@@ -14,14 +14,34 @@ A [Claude](https://claude.ai) skill (packaged as a Claude Code plugin) that turn
 See [the sample report](skills/sales-research/assets/) built from made-up data.
 
 ## Install
-In Claude Code:
+The skill follows the open [Agent Skills](https://agentskills.io) format (a folder with a `SKILL.md`), so it works in any harness that loads skills. First get the files:
+```bash
+git clone https://github.com/varunspike/GSTN-Based-Research-Skill.git
+cd GSTN-Based-Research-Skill
 ```
-/plugin marketplace add varunspike/GSTN-Based-Research-Skill
-/plugin install sales-research@gstn-based-research
-```
-Or copy `skills/sales-research` into `~/.claude/skills/` (personal) or `.claude/skills/` (one project). On claude.ai, upload the `skills/sales-research` folder as a skill.
+Then pick your harness. `./install.sh <name>` copies the skill to the right folder; the manual path is shown too. Start a new session after you install.
 
-The PDF needs Node.js 18+ and Playwright (`npm i -g playwright && npx playwright install chromium`). Without Playwright you still get the Markdown and HTML report and can print the HTML to PDF.
+| Harness | Install | Skill folder (user level) | Project level |
+|---|---|---|---|
+| **Claude Code** (plugin, with icon) | `/plugin marketplace add varunspike/GSTN-Based-Research-Skill` then `/plugin install sales-research@gstn-based-research` | `~/.claude/skills/` (`./install.sh claude`) | `.claude/skills/` |
+| **Claude.ai / Claude desktop** | Zip `skills/sales-research` and upload it under Settings > Capabilities > Skills | — | — |
+| **OpenAI Codex** | `./install.sh codex` | `~/.codex/skills/` | `.agents/skills/` |
+| **Hermes Agent** (Nous Research) | `./install.sh hermes` | `~/.hermes/skills/` | — |
+| **OpenClaw** | `./install.sh openclaw` | `~/.openclaw/workspace/skills/` | `<workspace>/skills/` |
+| **Pi** coding agent | `./install.sh pi` | `~/.pi/agent/skills/` | `.pi/skills/` |
+| **DeepSeek Harness** (`dsh`, developer preview) | `./install.sh dsh` | `~/.dsh/skills/` | `.agents/skills/` |
+| **Any other skills-aware agent** | `./install.sh agents` or `./install.sh /path/to/skills` | `~/.agents/skills/` (shared folder read by Codex, Hermes, Pi and dsh) | `.agents/skills/` |
+| **Agent without skills support** | Point the agent at `skills/sales-research/SKILL.md` in its instructions file (for example `AGENTS.md`): "For company research, follow skills/sales-research/SKILL.md." | — | — |
+
+Folder names and commands change often in young harnesses; if a path does not load, check that harness's skills documentation.
+
+**For the PDF report** every harness needs Node.js 18+ and Playwright:
+```bash
+npm i -g playwright && npx playwright install chromium
+```
+Without Playwright you still get the Markdown and HTML report and can print the HTML to PDF.
+
+The skill also needs web search and web page reading. In harnesses without them, it asks you to paste what it cannot fetch.
 
 ## Use
 Ask Claude, for example: "Research KAS Group in Bangalore" or `/sales-research Cleantech Services India Pvt Ltd`.
