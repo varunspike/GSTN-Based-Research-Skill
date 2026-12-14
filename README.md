@@ -40,3 +40,6 @@ Run the tests with `node --test skills/sales-research/scripts/build-report.test.
 
 ## Limits
 Registry portals (MCA, GST, eCourts) use captchas or logins, so the skill tells you the exact lookup and asks you to paste the result. Third-party aggregators are labelled as secondary sources. Social sites often block automated reading; a source with no data is left out of the sentiment score, not counted as negative.
+
+## License
+[MIT](LICENSE)
