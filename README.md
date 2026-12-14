@@ -44,7 +44,7 @@ Without Playwright you still get the Markdown and HTML report and can print the 
 The skill also needs web search and web page reading. In harnesses without them, it asks you to paste what it cannot fetch.
 
 ## Use
-Ask Claude, for example: "Research KAS Group in Bangalore" or `/sales-research Cleantech Services India Pvt Ltd`.
+Ask Claude, for example: "Research corner house in Bangalore" or `/sales-research Infosys India Pvt Ltd`.
 
 ## Files
 | Path | What it is |
